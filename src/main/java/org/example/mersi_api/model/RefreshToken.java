@@ -18,7 +18,7 @@ public class RefreshToken {
     private User user;
 
     @Column(nullable = false, length = 128)
-    private String tokenHash; // SHA-256 hex
+    private String tokenHash;
 
     @Column(nullable = false)
     private Instant expiryDate;

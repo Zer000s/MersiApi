@@ -40,6 +40,10 @@ public class RefreshTokenService {
         return repo.findByTokenHash(sha256(raw));
     }
 
+    public Optional<RefreshToken> findByUserId(UUID userId) {
+        return repo.findByUserId(userId);
+    }
+
     @Transactional
     public void delete(RefreshToken token) {
         repo.delete(token);
@@ -54,7 +58,6 @@ public class RefreshTokenService {
         return token.getExpiryDate().isBefore(Instant.now());
     }
 
-    /** Утилита для хэша */
     public static String sha256(String input) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
